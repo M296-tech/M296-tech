@@ -6,7 +6,7 @@ It does not access, reset, unlock, erase, or reprogram a SIM. Locked SIMs are di
 
 ## Use or install
 
-Visit the published app at **https://m296-tech.github.io/M296-tech/**. Use **Install app** in a supported browser, or use your browser’s “Add to Home Screen” option. The app is available offline after its first successful load.
+After GitHub Pages is enabled for the repository, visit **https://m296-tech.github.io/M296-tech/**. Use **Install app** in a supported browser, or use your browser’s “Add to Home Screen” option. The app is available offline after its first successful load.
 
 ## Run locally
 
@@ -18,4 +18,4 @@ Then visit `http://localhost:8000`.
 
 ## Deployment
 
-The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` publishes the static site to GitHub Pages on every push to `main` and on manual workflow dispatch. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The first deployment may take a few minutes to become available.
+The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` publishes the static site to GitHub Pages on every push to `main` and on manual workflow dispatch. A repository owner must first set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**; the current session can push code but cannot change that repository setting. The first deployment may take a few minutes to become available.
