@@ -6,7 +6,7 @@ It does not access, reset, unlock, erase, or reprogram a SIM. Locked SIMs are di
 
 ## Use or install
 
-After GitHub Pages is enabled for the repository, visit **https://m296-tech.github.io/M296-tech/**. Use **Install app** in a supported browser, or use your browser’s “Add to Home Screen” option. The app is available offline after its first successful load.
+After GitHub Pages is enabled for the repository, visit **https://m296-tech.net/**. Use **Install app** in a supported browser, or use your browser’s “Add to Home Screen” option. The app is available offline after its first successful load.
 
 ## Run locally
 
