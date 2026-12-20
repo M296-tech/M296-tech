@@ -43,3 +43,13 @@ jobs:
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published site over HTTPS
+        env:
+          SITE_URL: https://m296-tech.net
+        run: |
+          for path in / /manifest.webmanifest /app.js /sw.js /icon-192.png /icon-512.png; do
+            curl --fail --silent --show-error --location \
+              --proto '=https' --proto-redir '=https' \
+              --retry 5 --retry-all-errors --retry-delay 5 \
+              "$SITE_URL$path" --output /dev/null
+          done
