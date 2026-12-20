@@ -36,10 +36,6 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Clear custom domain and enforce HTTPS
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/pages" -F cname= -F https_enforced=true
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
