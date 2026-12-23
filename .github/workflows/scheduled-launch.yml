@@ -1,0 +1,55 @@
+name: Launch SIMkind
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify launch date
+        id: date
+        env:
+          LAUNCH_DATE: "2026-12-31"
+        run: |
+          today="$(date -u +%F)"
+          echo "today=$today"
+          if [ "$today" != "$LAUNCH_DATE" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "should_launch=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_launch=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or reuse the v1.0.0 release
+        if: steps.date.outputs.should_launch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release edit v1.0.0 \
+              --title "SIMkind 1.0" \
+              --notes "Public launch of SIMkind, a private, device-side SIM troubleshooting guide."
+          else
+            gh release create v1.0.0 \
+              --target main \
+              --title "SIMkind 1.0" \
+              --notes "Public launch of SIMkind, a private, device-side SIM troubleshooting guide."
+          fi
+
+      - name: Close the launch milestone
+        if: steps.date.outputs.should_launch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          milestone_number="$(gh api "repos/$GH_REPO/milestones" --jq '.[] | select(.title == "M296 SIMkind launch") | .number' | head -n 1)"
+          if [ -n "$milestone_number" ]; then
+            gh api --method PATCH "repos/$GH_REPO/milestones/$milestone_number" -f state=closed
+          fi

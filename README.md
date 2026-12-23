@@ -19,3 +19,5 @@ Then visit `http://localhost:8000`.
 ## Deployment
 
 The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` publishes the static site to GitHub Pages on every push to `main` and on manual workflow dispatch. A repository owner must first set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**; the current session can push code but cannot change that repository setting. The first deployment may take a few minutes to become available.
+
+The public launch is scheduled for **December 31, 2026**. `.github/workflows/scheduled-launch.yml` checks once daily and, on the launch date, creates the `v1.0.0` release and closes the "M296 SIMkind launch" milestone. The release job can also be started manually from the Actions tab.
